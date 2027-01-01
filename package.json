@@ -3,6 +3,10 @@
 	"version": "0.0.5",
 	"description": "Svelte 5 UI component library",
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ysnt-yes/YSNT-UI.git"
+	},
 	"keywords": [
 		"svelte",
 		"svelte5",
