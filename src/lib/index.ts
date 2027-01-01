@@ -7,7 +7,6 @@ export { default as Expander } from './components/base/Expander.svelte';
 export { default as Input } from './components/base/Input.svelte';
 export { default as ModalHost } from './components/base/ModalHost.svelte';
 export { default as Progress } from './components/base/Progress.svelte';
-export { default as Root } from './components/base/Root.svelte';
 export {
 	default as SchemaForm,
 	type JsonSchemaProperty

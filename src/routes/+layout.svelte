@@ -1,6 +1,6 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
-	import { Root } from '#lib';
+	import { ModalHost, Toast } from '#lib';
 	import '#lib/styles/style.css';
 	import type { LayoutProps } from './$types';
 
@@ -11,6 +11,6 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Root>
-	{@render children()}
-</Root>
+<ModalHost />
+<Toast />
+{@render children()}
