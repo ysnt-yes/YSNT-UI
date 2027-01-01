@@ -1,0 +1,97 @@
+/* stylelint-disable defensive-css/require-pure-selectors */
+[data-dialog] {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	z-index: 51;
+	width: min(90vw, var(--dialog-width, 32rem));
+	max-height: 85dvh;
+	padding: 0;
+	overflow: hidden;
+	color: var(--color-text);
+	translate: -50% -50%;
+	background: light-dark(var(--neutral-050-tint), var(--neutral-900-tint));
+	border: 1px solid light-dark(var(--neutral-200-tint), var(--neutral-800-tint));
+	border-radius: var(--space-2);
+	box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+}
+
+[data-dialog][data-state='open'] {
+	display: flex;
+	flex-direction: column;
+}
+
+[data-dialog-overlay] {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	background: rgb(0 0 0 / 45%);
+	backdrop-filter: blur(4px);
+}
+
+[data-dialog] > header {
+	justify-content: space-between;
+	height: auto;
+	padding: var(--space-3) var(--space-4);
+	font-weight: 600;
+	background: transparent;
+	border-bottom: 1px solid light-dark(var(--neutral-200), var(--neutral-800-tint));
+	-webkit-app-region: no-drag;
+}
+
+[data-dialog] > div {
+	flex: 1;
+	padding: var(--space-4);
+	overflow-y: auto;
+}
+
+[data-dialog] > footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	justify-content: flex-end;
+	padding: var(--space-3) var(--space-4);
+	border-top: 1px solid light-dark(var(--neutral-200), var(--neutral-800-tint));
+}
+
+.dialog-close {
+	display: inline-flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-1_5);
+	color: inherit;
+	background: transparent;
+	cursor: pointer;
+	border: 1px solid transparent;
+	border-radius: var(--space-1_5);
+}
+
+@media (hover: hover) {
+	.dialog-close:hover {
+		background: light-dark(var(--neutral-200-tint), var(--neutral-800-tint));
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-dialog] {
+		transition:
+			opacity 0.15s ease,
+			transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	[data-dialog-overlay] {
+		transition: opacity 0.15s ease;
+	}
+
+	@starting-style {
+		[data-dialog][data-state='open'] {
+			opacity: 0;
+			transform: scale(0.96);
+		}
+
+		[data-dialog-overlay][data-state='open'] {
+			opacity: 0;
+		}
+	}
+}

@@ -1,0 +1,68 @@
+/* stylelint-disable defensive-css/require-pure-selectors */
+[data-expander] {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	border: 1px solid light-dark(var(--neutral-200), var(--neutral-800-tint));
+	border-radius: var(--space-1_5);
+}
+
+[data-expander] h3 {
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+[data-expander-trigger] {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	align-items: center;
+	width: 100%;
+	padding: var(--space-4);
+	font-family: inherit;
+	font-size: 0.875rem;
+	color: var(--color-text);
+	text-align: left;
+	cursor: pointer;
+	list-style-type: '';
+	background: transparent;
+	border: none;
+	border-radius: 0;
+}
+
+[data-expander-trigger]:active {
+	transform: none;
+}
+
+@media (hover: hover) {
+	[data-expander-trigger]:hover {
+		background: color-mix(
+			in srgb,
+			light-dark(var(--neutral-200), var(--neutral-800-tint)) 35%,
+			transparent
+		);
+	}
+}
+
+[data-expander-trigger] > span:last-child {
+	margin-left: auto;
+}
+
+[data-expander-trigger]:where([data-state='open']) > span:last-child {
+	transform: rotate(180deg);
+}
+
+[data-expander-content] {
+	display: flex;
+	flex-flow: column nowrap;
+	gap: var(--space-4);
+	padding: var(--space-4);
+	border-top: 1px solid light-dark(var(--neutral-200), var(--neutral-800-tint));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-expander-trigger] > span:last-child {
+		transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+}
