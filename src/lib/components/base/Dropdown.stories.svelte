@@ -23,10 +23,9 @@
 				<Button {...props} color="surface">Actions</Button>
 			{/snippet}
 			{#snippet content(close)}
-				<div style="display: flex; flex-direction: column; gap: 0.25rem;">
-					<Button color="transparent" align="left" fullWidth onclick={close}>Duplicate</Button>
-					<Button color="transparent" align="left" fullWidth onclick={close}>Archive</Button>
-				</div>
+				<Button color="transparent" align="left" fullWidth onclick={close}>Duplicate</Button>
+				<Button color="transparent" align="left" fullWidth onclick={close}>Move</Button>
+				<Button color="transparent" align="left" fullWidth onclick={close}>Archive</Button>
 			{/snippet}
 		</Dropdown>
 	{/snippet}

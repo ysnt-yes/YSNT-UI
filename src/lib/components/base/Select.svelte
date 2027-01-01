@@ -65,31 +65,29 @@
 	{/snippet}
 
 	{#snippet content(close: () => void)}
-		<div class="select-menu-list">
-			{#each entries as entry (entry.value)}
-				<Button
-					color="transparent"
-					variant="glass"
-					align="left"
-					fullWidth
-					active={value === entry.value}
-					type="button"
-					onclick={() => {
-						value = entry.value;
-						close();
-					}}
-				>
-					<div class="menu-item-content">
-						{#if entry.Icon}
-							<span class="entry-icon-wrapper">
-								<entry.Icon size="16" />
-							</span>
-						{/if}
-						<span>{entry.display}</span>
-					</div>
-				</Button>
-			{/each}
-		</div>
+		{#each entries as entry (entry.value)}
+			<Button
+				color="transparent"
+				variant="glass"
+				align="left"
+				fullWidth
+				active={value === entry.value}
+				type="button"
+				onclick={() => {
+					value = entry.value;
+					close();
+				}}
+			>
+				<div class="menu-item-content">
+					{#if entry.Icon}
+						<span class="entry-icon-wrapper">
+							<entry.Icon size="16" />
+						</span>
+					{/if}
+					<span>{entry.display}</span>
+				</div>
+			</Button>
+		{/each}
 	{/snippet}
 </Dropdown>
 
@@ -125,12 +123,6 @@
 		margin-left: auto;
 		font-size: 0.7em;
 		opacity: 0.7;
-	}
-
-	.select-menu-list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-0_5, 2px);
 	}
 
 	.entry-icon-wrapper {

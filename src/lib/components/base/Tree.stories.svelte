@@ -1,6 +1,7 @@
 <script module lang="ts">
 	import preview from '../../../../.storybook/preview';
-	import Tree, { type TreeNode } from './Tree.svelte';
+	import Tree from './Tree.svelte';
+	import type { TreeNode } from '../../types.js';
 	import { expect, fn } from 'storybook/test';
 
 	const { Story } = preview.meta({

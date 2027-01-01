@@ -1,18 +1,9 @@
 <script lang="ts" module>
-	import type { Snippet } from 'svelte';
-
-	export interface TreeNode {
-		id: string;
-		label: string;
-		title?: string;
-		draggable?: boolean;
-		onDragStart?: (event: DragEvent) => void;
-		icon?: Snippet;
-		children?: TreeNode[];
-	}
+	export type { TreeNode } from '../../types.js';
 </script>
 
 <script lang="ts">
+	import type { TreeNode } from '../../types.js';
 	import { Accordion } from 'bits-ui';
 	import Button from './Button.svelte';
 	import Tree from './Tree.svelte';
@@ -40,6 +31,8 @@
 									<span data-tree-chevron aria-hidden="true"><ChevronRight size={16} /></span>
 									{#if node.icon}
 										<span data-tree-icon>{@render node.icon()}</span>
+									{:else if node.Icon}
+										<span data-tree-icon><node.Icon size={16} /></span>
 									{/if}
 									<span data-tree-label>{node.label}</span>
 									{#if !hideBadge}
@@ -75,6 +68,8 @@
 					<div data-tree-row>
 						{#if node.icon}
 							<span data-tree-icon>{@render node.icon()}</span>
+						{:else if node.Icon}
+							<span data-tree-icon><node.Icon size={16} /></span>
 						{/if}
 						<span data-tree-label>{node.label}</span>
 					</div>

@@ -62,6 +62,10 @@
 	border-left: 1px solid light-dark(var(--neutral-200), var(--neutral-800-tint));
 }
 
+[data-tree] button:active {
+	transform: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	[data-tree] [data-tree-chevron] {
 		transition: transform 0.12s ease;

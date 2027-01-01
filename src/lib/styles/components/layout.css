@@ -59,6 +59,10 @@ aside nav:last-child {
 	margin-top: auto;
 }
 
+aside button:active {
+	transform: none;
+}
+
 [data-setting-row] {
 	display: flex;
 	flex-wrap: wrap;

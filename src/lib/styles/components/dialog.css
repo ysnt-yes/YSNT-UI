@@ -35,7 +35,7 @@
 	padding: var(--space-3) var(--space-4);
 	font-weight: 600;
 	background: transparent;
-	border-bottom: 1px solid light-dark(var(--neutral-200), var(--neutral-800-tint));
+	border-bottom: none;
 	-webkit-app-region: no-drag;
 }
 
@@ -51,7 +51,6 @@
 	gap: var(--space-2);
 	justify-content: flex-end;
 	padding: var(--space-3) var(--space-4);
-	border-top: 1px solid light-dark(var(--neutral-200), var(--neutral-800-tint));
 }
 
 .dialog-close {
