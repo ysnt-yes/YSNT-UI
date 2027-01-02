@@ -82,7 +82,13 @@
 		"vitest": "latest"
 	},
 	"peerDependencies": {
+		"@sveltejs/kit": "^2.0.0 || ^3.0.0",
 		"svelte": "^5.0.0"
+	},
+	"peerDependenciesMeta": {
+		"@sveltejs/kit": {
+			"optional": true
+		}
 	},
 	"dependencies": {
 		"@lucide/svelte": "^1.98.0",

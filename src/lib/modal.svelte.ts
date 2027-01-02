@@ -1,4 +1,13 @@
+import { beforeNavigate, goto } from '$app/navigation';
 import type { DesignSystemColor } from './variant.js';
+
+export interface UnsavedGuardOptions {
+	title?: string;
+	message?: string;
+	confirmText?: string;
+	cancelText?: string;
+	color?: DesignSystemColor;
+}
 
 export interface ModalOptions {
 	title?: string;
@@ -71,3 +80,45 @@ class ModalController {
 }
 
 export const modal = new ModalController();
+
+/**
+ * Warn before leaving the page or navigating away when `isDirty()` returns `true`.
+ */
+export function useUnsavedGuard(isDirty: () => boolean, options: UnsavedGuardOptions = {}): void {
+	let bypassing = false;
+
+	$effect(() => {
+		if (!isDirty() || typeof window === 'undefined') return;
+
+		const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+			e.preventDefault();
+		};
+
+		window.addEventListener('beforeunload', handleBeforeUnload);
+		return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+	});
+
+	beforeNavigate(({ cancel, to, willUnload }) => {
+		if (bypassing || willUnload || !isDirty() || !to) return;
+
+		cancel();
+		const target = to.url.href;
+
+		void modal
+			.confirm({
+				title: options.title ?? 'Unsaved Changes',
+				message: options.message ?? 'You have unsaved changes. Are you sure you want to leave?',
+				confirmText: options.confirmText ?? 'Leave',
+				cancelText: options.cancelText ?? 'Stay',
+				color: options.color ?? 'warning'
+			})
+			.then((confirmed) => {
+				if (!confirmed) return;
+				bypassing = true;
+				// eslint-disable-next-line svelte/no-navigation-without-resolve
+				void goto(target).finally(() => {
+					bypassing = false;
+				});
+			});
+	});
+}

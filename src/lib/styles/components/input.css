@@ -1,5 +1,6 @@
 /* stylelint-disable defensive-css/require-pure-selectors */
-input:not([type='checkbox'], [type='radio'], [type='color']) {
+input:not([type='checkbox'], [type='radio'], [type='color']),
+textarea[data-color] {
 	display: inline-flex;
 	flex-wrap: nowrap;
 	align-items: center;
@@ -14,7 +15,8 @@ input:not([type='checkbox'], [type='radio'], [type='color']) {
 	border-radius: var(--space-1_5);
 }
 
-input[data-fullwidth] {
+input[data-fullwidth],
+textarea[data-fullwidth] {
 	display: flex;
 	flex-wrap: nowrap;
 	width: 100%;
@@ -35,7 +37,8 @@ input[data-align='right'] {
 	text-align: right;
 }
 
-input[data-color='surface'] {
+input[data-color='surface'],
+textarea[data-color='surface'] {
 	--_input-bg: color-mix(
 		in srgb,
 		light-dark(var(--neutral-100), var(--neutral-800-tint)) 30%,
@@ -48,46 +51,54 @@ input[data-color='surface'] {
 	);
 }
 
-input[data-color='transparent'] {
+input[data-color='transparent'],
+textarea[data-color='transparent'] {
 	--_input-bg: transparent;
 	--_input-border: transparent;
 }
 
-input[data-color='accent'] {
+input[data-color='accent'],
+textarea[data-color='accent'] {
 	--_input-bg: color-mix(in srgb, var(--color-accent) 15%, transparent);
 	--_input-border: color-mix(in srgb, var(--color-accent) 30%, transparent);
 	--_input-color: var(--color-accent);
 }
 
-input[data-color='success'] {
+input[data-color='success'],
+textarea[data-color='success'] {
 	--_input-bg: color-mix(in srgb, var(--color-success) 15%, transparent);
 	--_input-border: color-mix(in srgb, var(--color-success) 30%, transparent);
 	--_input-color: var(--color-success);
 }
 
-input[data-color='warning'] {
+input[data-color='warning'],
+textarea[data-color='warning'] {
 	--_input-bg: color-mix(in srgb, var(--color-warning) 15%, transparent);
 	--_input-border: color-mix(in srgb, var(--color-warning) 30%, transparent);
 	--_input-color: var(--color-warning);
 }
 
-input[data-color='error'] {
+input[data-color='error'],
+textarea[data-color='error'] {
 	--_input-bg: color-mix(in srgb, var(--color-error) 15%, transparent);
 	--_input-border: color-mix(in srgb, var(--color-error) 30%, transparent);
 	--_input-color: var(--color-error);
 }
 
-input[data-color='custom'] {
+input[data-color='custom'],
+textarea[data-color='custom'] {
 	--_input-bg: color-mix(in srgb, var(--color-custom) 15%, transparent);
 	--_input-border: color-mix(in srgb, var(--color-custom) 30%, transparent);
 	--_input-color: var(--color-custom);
 }
 
-input[data-variant='outline'] {
+input[data-variant='outline'],
+textarea[data-variant='outline'] {
 	--_input-bg: transparent;
 }
 
-input[data-variant='glass'] {
+input[data-variant='glass'],
+textarea[data-variant='glass'] {
 	backdrop-filter: blur(10px);
 }
 

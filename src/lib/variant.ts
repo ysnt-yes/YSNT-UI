@@ -30,6 +30,7 @@ export interface CardVisuals extends BaseVisuals {
 export interface DesignSystemRegistry {
 	button: ButtonVisuals;
 	input: InputVisuals;
+	textarea: InputVisuals;
 	select: ButtonVisuals;
 	a: ButtonVisuals;
 	div: CardVisuals;
@@ -45,6 +46,7 @@ export type VariantProps<T extends keyof SvelteHTMLElements> = (T extends keyof 
 
 export type ButtonProps = VariantProps<'button'>;
 export type InputProps = VariantProps<'input'>;
+export type TextareaProps = VariantProps<'textarea'>;
 export type LinkProps = VariantProps<'a'>;
 export type CardProps = VariantProps<'div'>;
 export type SelectProps = VariantProps<'select'>;

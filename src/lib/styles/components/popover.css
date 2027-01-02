@@ -69,6 +69,22 @@
 	border-end-end-radius: var(--space-1_5);
 }
 
+[data-tooltip-content] {
+	z-index: 70;
+	padding: var(--space-1_5) var(--space-2_5);
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--color-text);
+	background-color: light-dark(
+		rgb(250 250 252 / 94%),
+		color-mix(in srgb, var(--neutral-900-tint) 94%, transparent)
+	);
+	border: 1px solid light-dark(var(--neutral-200-tint), var(--neutral-800-tint));
+	border-radius: var(--space-1_5);
+	box-shadow: 0 6px 18px rgb(0 0 0 / 16%);
+	backdrop-filter: blur(12px);
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	[popover] {
 		--_panel-opacity: 0;

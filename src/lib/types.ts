@@ -17,3 +17,20 @@ export interface SidebarItem {
 	icon?: Component<{ size?: number }>;
 	children?: SidebarItem[];
 }
+
+export interface TableColumn<T extends Record<string, unknown> = Record<string, unknown>> {
+	key: string;
+	label: string;
+	align?: 'left' | 'center' | 'right';
+	width?: string;
+	sortable?: boolean;
+	render?: (row: T) => string | number | boolean | null | undefined;
+	cell?: Snippet<[T]>;
+}
+
+export interface RadioOption {
+	value: string;
+	label: string;
+	description?: string;
+	disabled?: boolean;
+}
