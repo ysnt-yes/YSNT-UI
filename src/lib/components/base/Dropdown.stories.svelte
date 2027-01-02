@@ -30,3 +30,29 @@
 		</Dropdown>
 	{/snippet}
 </Story>
+
+<!-- Scrollable dropdown capped by maxItems. -->
+<Story
+	name="LongList"
+	play={async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole('button', { name: 'Many Items' }));
+		const content = document.body.querySelector(
+			'[data-dropdown-id="long-dropdown"]'
+		) as HTMLElement;
+		await expect(content).toBeVisible();
+		await expect(content.scrollHeight).toBeGreaterThan(content.clientHeight);
+	}}
+>
+	{#snippet template()}
+		<Dropdown id="long-dropdown" maxItems={5}>
+			{#snippet trigger(props)}
+				<Button {...props} color="surface">Many Items</Button>
+			{/snippet}
+			{#snippet content(close)}
+				{#each Array.from({ length: 15 }, (_, i) => `Item ${i + 1}`) as label (label)}
+					<Button color="transparent" align="left" fullWidth onclick={close}>{label}</Button>
+				{/each}
+			{/snippet}
+		</Dropdown>
+	{/snippet}
+</Story>

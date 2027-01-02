@@ -16,6 +16,8 @@
 		entries: SelectEntry[];
 		value?: string;
 		active?: boolean;
+		maxItems?: number;
+		maxHeight?: string;
 	}
 
 	let {
@@ -28,6 +30,8 @@
 		active = false,
 		id,
 		entries,
+		maxItems = 8,
+		maxHeight,
 		style,
 		...restProps
 	}: Props = $props();
@@ -35,7 +39,12 @@
 	let selectedEntry = $derived(entries.find((e) => e.value === value));
 </script>
 
-<Dropdown {id} width={fullWidth ? 'var(--bits-dropdown-menu-anchor-width)' : '12rem'}>
+<Dropdown
+	{id}
+	width={fullWidth ? 'var(--bits-dropdown-menu-anchor-width)' : '12rem'}
+	{maxItems}
+	{maxHeight}
+>
 	{#snippet trigger(props)}
 		<Button
 			{...props}

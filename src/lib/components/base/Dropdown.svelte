@@ -5,6 +5,8 @@
 	interface Props {
 		id: string;
 		width?: string;
+		maxItems?: number;
+		maxHeight?: string;
 		trigger: Snippet<[Record<string, unknown>]>;
 		content: Snippet<[() => void]>;
 		open?: boolean;
@@ -14,6 +16,8 @@
 	let {
 		id,
 		width = '10rem',
+		maxItems = 8,
+		maxHeight,
 		trigger,
 		content,
 		open = $bindable(false),
@@ -37,7 +41,9 @@
 			data-dropdown-id={id}
 			class="bits-dropdown-content"
 			sideOffset={6}
-			style="--drop-width: {width};"
+			style="--drop-width: {width}; --drop-max-items: {maxItems}; {maxHeight
+				? `--drop-max-height: ${maxHeight};`
+				: ''}"
 		>
 			{@render content(close)}
 		</DropdownMenu.Content>

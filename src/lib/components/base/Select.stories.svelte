@@ -35,3 +35,26 @@
 		<Select id={args.id} entries={args.entries} bind:value={selected} />
 	{/snippet}
 </Story>
+
+<!-- Select with many entries constrained by maxItems so the menu scrolls. -->
+<Story
+	name="LongList"
+	play={async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole('button'));
+		const content = document.body.querySelector('[data-dropdown-id="long-select"]') as HTMLElement;
+		await expect(content).toBeVisible();
+		await expect(content.scrollHeight).toBeGreaterThan(content.clientHeight);
+	}}
+>
+	{#snippet template()}
+		<Select
+			id="long-select"
+			maxItems={4}
+			entries={Array.from({ length: 15 }, (_, i) => ({
+				display: `Option ${i + 1}`,
+				value: `option-${i + 1}`
+			}))}
+			value="option-1"
+		/>
+	{/snippet}
+</Story>

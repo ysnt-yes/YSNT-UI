@@ -10,8 +10,11 @@
 	right: anchor(right);
 	z-index: 60;
 	width: var(--drop-width, auto);
+	max-height: min(var(--drop-max-height, 20rem), 80dvh);
 	padding: var(--space-1);
 	margin-top: var(--space-1_5);
+	overflow-x: hidden;
+	overflow-y: auto;
 	position-anchor: var(--anchor-id);
 	background-color: light-dark(var(--neutral-050-tint), var(--neutral-900-tint));
 	border: 1px solid light-dark(var(--neutral-200-tint), var(--neutral-800-tint));
@@ -27,8 +30,13 @@
 	flex-direction: column;
 	width: var(--drop-width, auto);
 	min-width: var(--bits-dropdown-menu-anchor-width, 8rem);
+	max-height: min(
+		var(--drop-max-height, calc(var(--drop-max-items, 8) * 2.5rem + var(--space-2))),
+		var(--bits-dropdown-menu-content-available-height, 80dvh)
+	);
 	padding: var(--space-1);
-	overflow: hidden;
+	overflow-x: hidden;
+	overflow-y: auto;
 	background-color: light-dark(
 		rgb(250 250 252 / 92%),
 		color-mix(in srgb, var(--neutral-900-tint) 92%, transparent)
@@ -41,6 +49,7 @@
 
 .bits-dropdown-content > *,
 [popover] > * {
+	flex-shrink: 0;
 	border-radius: 0;
 }
 
